@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Bootstrap de ejemplo</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary"> <!--NAVBAR responsiva -->
+  <div class="container-fluid">
+    <img src="img/mendix.png"  width="50" height="50"  alt="ERROR">
+     <a class="navbar-brand text-white fw-bold fs-2" href="#">MENDIX</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Servicios</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Contacto</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!--Imagen de fondo-->
+<div class="container-fluid p-0">
+  <!-- Imagen de fondo con texto encima -->
+  <div class="position-relative text-center" style="height: 50vh;">
+    <img src="img/fondo.jpg" class="img-fluid w-100 h-100" style="object-fit: cover;" alt="Fondo Mendix">
+
+  <!-- Contenedor encima -->
+  <div class="position-absolute top-50 start-50 translate-middle bg-dark bg-opacity-50 text-white p-4 rounded">
+    <h3>Bienvenido Mendix</h3>
+    <p>Mendix es una plataforma de desarrollo low-code que te permite crear 
+    aplicaciones empresariales de forma rápida.</p>
+    <a href="https://www.mendix.com/" target="_blank" class="btn-primary" >Saber mas </a>
+  </div>
+</div>
+
+
+<!-- Sección de tarjetas -->
+
+
+<div class="container mt-4">  <!--contenedor con espaciado mt-4 m-marjen/t->top/4->tamano del espacio -->
+  <div class="row g-4">    <!--fila alinea columnas en fila g->espacio entre columnas y filas/4->tamano del espacio-->
+
+
+
+
+
+    <!-- Tarjeta 1 -->
+    <div class="col-lg-3 col-md-6">  <!--Configuracion responsiva en el grid de las tarjetas -->
+      <div class="card h-100">
+        <img src="img/1.jpg" class="card-img-top" alt="ERROR">
+        <div class="card-body">
+          <h5 class="card-title">Modulo 1</h5>
+          <p class="card-text"> En este módulo, te vas familiarizar con la interfaz de la Academia,
+            aprenderas sobre los diferentes elementos que componen la plataforma
+            Mendix, descargaras Studio Pro y configuraras tu perfil de la
+            Comunidad Mendix.</p>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalModulo1">  <!--botton que tiene el enlace del modulo al modal(ventana emerjente)-->
+            Ver más
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal del Módulo 1 -->
+<div class="modal fade" id="modalModulo1" tabindex="-1" aria-labelledby="modalModulo1Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalModulo1Label">Detalles del Módulo 1</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        
+         <h3>La Interfaz de la Academia</h3>
+            Cada módulo contiene diferentes lecciones. Las lecciones incluyen:
+            Recursos En muchas conferencias, puedes encontrar material útil que
+            puedes descargar. Los recursos más comunes son: La última versión de
+            la aplicación utilizada en el caso práctico (la aplicación de
+            aprendizaje de Jimmy). Puedes usarla para revisar tu trabajo, pasar
+            a un módulo que te interese o continuar con la capacitación incluso
+            si la aplicación que has creado no funciona correctamente. Archivos
+            de Excel que puedes importar a tu proyecto Al final de la ruta de
+            aprendizaje, se proporciona un paquete de aplicación para que puedas
+            revisar tu trabajo. Consulta esta sección de documentación para ver
+            cómo importar un paquete.
+
+         <br /><br />
+            <h2>Ecosistema de Mendix</h2>
+            Mendix ofrece un conjunto completo de herramientas y recursos para
+            crear, gestionar y desplegar aplicaciones, centradas en el
+            desarrollador y su colaboración con el equipo y la comunidad.
+            <ul>
+  <li>Gestión de proyectos en línea (Portal de Mendix)
+    <ul>
+      <li>Crear y administrar aplicaciones y proyectos</li>
+      <li>Comunicación con el equipo</li>
+      <li>Integración con herramientas como Jira</li>
+    </ul>
+  </li>
+  <li>Marketplace
+    <ul>
+      <li>Descarga de Mendix Studio Pro</li>
+      <li>Widgets y módulos listos para usar o personalizar</li>
+      <li>Compartir creaciones con la organización o el mundo</li>
+    </ul>
+  </li>
+  <li>Atlas UI
+    <ul>
+      <li>Widgets y bloques de construcción para interfaces atractivas</li>
+      <li>Diseño de experiencia de usuario</li>
+    </ul>
+  </li>
+  <li>Mendix Studio Pro
+    <ul>
+      <li>Entorno principal de desarrollo en Windows</li>
+      <li>Edición WYSIWYG (lo que ves es lo que obtienes)</li>
+      <li>Lógica personalizada, seguridad e integración</li>
+      <li>Permite código en Java y JavaScript</li>
+    </ul>
+  </li>
+  <li>Catálogo (Data Hub)
+    <ul>
+      <li>Acceso a fuentes de datos de otras aplicaciones</li>
+      <li>Conectar aplicaciones entre sí y compartir datos</li>
+    </ul>
+  </li>
+  <li>Soporte técnico
+    <ul>
+      <li>Resolución de problemas técnicos y fallos en la plataforma</li>
+    </ul> <br><br>
+
+    <h2>Descargar Mendix Studio Pro</h2>
+    Mendix Studio Pro es un programa que se instala en el ordenador tras descargarlo del Marketplace. Este proceso puede tardar un poco, así que puedes continuar con el siguiente tema mientras se descarga e instala Mendix Studio Pro. Si necesitas ayuda con el proceso, consulta
+    <br><br>
+    <h2>Evaluacion</h2>
+      <br>
+      <!-- Texto de Preguntas FInales en lugar del formulario -->
+  <div>
+  <h4>Preguntas Finales</h4>
+  
+  <p><strong>Pregunta 1:</strong> ¿Qué es Mendix Studio Pro?</p>
+  <p>Respuesta: Es una herramienta para crear, desarrollar e implementar aplicaciones innovadoras a la velocidad de la luz.</p>
+
+  <p><strong>Pregunta 2:</strong> Quieres compartir algo en Marketplace. ¿Es posible que solo lo vean los miembros de tu empresa?</p>
+  <p>Respuesta: Sí, es posible restringir el acceso solo a los miembros de tu empresa.</p>
+
+  <p><strong>Pregunta 3:</strong> ¿Dónde puedes hacer preguntas a tus colegas y enviar ideas para nuevas funciones para Mendix?</p>
+  <p>Respuesta: En la Comunidad de Mendix.</p>
+  </div>
+
+
+
+      </div>
+    </div>
+  </div>
+</div>
+   
+    
+
+    <!-- Tarjeta 2 -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card h-100">
+        <img src="img/2.jpg" class="card-img-top" alt="ERROR">
+        <div class="card-body">
+          <h5 class="card-title">Modulo 2</h5>
+          <p class="card-text">La gestión del ciclo de vida de una aplicación en Mendix abarca desde la idea inicial hasta su mejora continua. Permite crear aplicaciones, aplicar Agile y Scrum, organizar historias de usuario y sprints, y diseñar wireframes, logrando avances ágiles y colaborativos.</p>
+           <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalModulo2">  <!--botton que tiene el enlace del modulo al modal(ventana emerjente)-->
+            Ver más
+        </div>
+      </div>
+    </div>
+
+   <!-- Modal del Módulo 2 -->
+<div class="modal fade" id="modalModulo2" tabindex="-1" aria-labelledby="modalModulo2Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg"> <!--Elementos que definen la posicion del modulo tamano-->
+    <div class="modal-content"><!--contenedor del modal que alverga mi informacion-->
+      <div class="modal-header"><!--seccion superior del modal-->
+        <h5 class="modal-title" id="modalModulo2Label">Detalles del Módulo 2</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button><!--boton para cerrar mi modal-->
+      </div>
+      <div class="modal-body">
+        
+        <h2>Gestión del ciclo de vida de las aplicaciones (ALM)</h2>
+    <p>El Application Lifecycle Management (ALM) es el proceso que acompaña a una aplicación desde su nacimiento hasta su mejora continua. Incluye cuatro fases:</p>
+    <ul>
+        <li><b>Captura de ideas:</b> Se recogen y organizan propuestas de funcionalidades.</li>
+        <li><b>Desarrollo:</b> El equipo colabora en la construcción de la app. Mendix facilita esto con Studio Pro y control de versiones integrado.</li>
+        <li><b>Despliegue:</b> Se publica la aplicación, en Mendix incluso con un solo clic.</li>
+        <li><b>Iteración/Retroalimentación:</b> Los usuarios prueban la app, aportan comentarios y se planean nuevas mejoras.</li>
+    </ul>
+    <p>La ventaja es que este ciclo no es lineal, sino iterativo, lo que permite entregar valor rápido y mejorar de manera constante.</p>
+
+    <h2>Crear una nueva aplicación</h2>
+    <p>Para iniciar un proyecto en Mendix Studio Pro:</p>
+    <ul>
+        <li>Descargar el programa y seleccionar “Nueva aplicación”.</li>
+        <li>Elegir un punto de inicio (ejemplo: app web en blanco).</li>
+        <li>Asignar detalles como nombre, descripción e ícono.</li>
+        <li>Al crearla, automáticamente aparece en el Portal de proyectos de Mendix.</li>
+    </ul>
+
+    <p>En este portal también está el <b>Buzz</b>, una especie de línea de tiempo donde el equipo publica avances, preguntas o comentarios.</p>
+
+    <h2>Metodología Agile y beneficios</h2>
+    <p>Agile es un enfoque de trabajo basado en la flexibilidad, la colaboración y las entregas rápidas. A diferencia del modelo en cascada, Agile divide el trabajo en iteraciones cortas llamadas <b>sprints</b>.</p>
+    <p>Beneficios de Agile:</p>
+    <ul>
+        <li>Adaptarse fácilmente a cambios de requisitos.</li>
+        <li>Involucrar a usuarios y partes interesadas durante todo el proceso.</li>
+        <li>Aumentar la productividad con objetivos pequeños y alcanzables.</li>
+        <li>Obtener retroalimentación continua.</li>
+    </ul>
+    <p>En Mendix se suele trabajar con <b>Scrum</b>, uno de los marcos más conocidos de Agile.</p>
+
+    <h2>Roles en Scrum</h2>
+    <p>Scrum define tres roles principales:</p>
+    <ul>
+        <li><b>Product Owner:</b> Define la visión, recopila requisitos y prioriza el desarrollo.</li>
+        <li><b>Scrum Master:</b> Garantiza el cumplimiento de la metodología, resuelve obstáculos y facilita la comunicación.</li>
+        <li><b>Equipo de desarrollo:</b> Diseña, construye, prueba e implementa la aplicación.</li>
+    </ul>
+
+    <h2>Construir un equipo en Mendix</h2>
+    <p>En el Portal de Mendix se pueden invitar miembros y asignar roles:</p>
+    <ul>
+        <li><b>Desarrolladores o ingenieros de negocio:</b> Editan y construyen la app.</li>
+        <li><b>Scrum Master:</b> Tiene permisos administrativos.</li>
+        <li><b>Testers/operadores:</b> Validan rendimiento y despliegues.</li>
+        <li><b>Usuarios finales:</b> Aportan ideas, pero no editan.</li>
+    </ul>
+
+     <h2>Historias de usuario</h2>
+    <p>Las historias de usuario se redactan con el formato:</p>
+    <p><i>“Como [usuario], quiero [qué], para [lograr valor]”.</i></p>
+    <p>Ejemplo: “Como alumno, quiero registrarme en la aplicación para acceder a mis cursos”.</p>
+    <ul>
+        <li>Se almacenan en el backlog.</li>
+        <li>El Product Owner las prioriza.</li>
+        <li>Se agrupan en épicas.</li>
+        <li>Sirven como guía en los sprints.</li>
+    </ul>
+
+    <h2>Wireframe</h2>
+    <p>Un wireframe es un esquema visual de la aplicación antes de programarla:</p>
+    <ul>
+        <li>Puede hacerse en papel, pizarra o software.</li>
+        <li>Define botones, menús y formularios.</li>
+        <li>Ayuda a que todo el equipo comparta la misma visión.</li>
+    </ul>
+    <p>Ejemplo: Jimmy creó un wireframe para organizar las pantallas principales de la app de cursos.</p>
+
+    <h2>Epics</h2>
+    <p>Las épicas son agrupaciones de historias de usuario relacionadas:</p>
+    <ul>
+        <li>Organizan el backlog en categorías.</li>
+        <li>Ejemplos: “Funciones esenciales”, “Automatización”, “Seguridad”.</li>
+        <li>También pueden organizarse por usuario: administrador, profesor, estudiante.</li>
+    </ul>
+
+    <h2>Sprint</h2>
+    <p>Un sprint es un período corto (normalmente 2 semanas) en el que el equipo completa un conjunto de historias de usuario.</p>
+    <ul>
+        <li>Se seleccionan historias del backlog.</li>
+        <li>El equipo trabaja en ellas y entrega un incremento funcional.</li>
+        <li>Las historias completadas pasan al archivo; las incompletas se replanifican.</li>
+    </ul>
+    <p>Los sprints permiten avances pequeños, constantes y mejorables en cada ciclo.</p>
+
+
+
+      </div>
+    </div>
+  </div>
+</div>
+   
+
+    <!-- Tarjeta 3 -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card h-100">
+        <img src="img/3.jpg" class="card-img-top" alt="ERROR">
+        <div class="card-body">
+          <h5 class="card-title">Modulo 3</h5>
+          <p class="card-text">
+            Al finalizar este módulo, usted será capaz de manejar la interfaz de Mendix Studio Pro, crear y organizar páginas con botones, columnas y filas, vincular páginas entre sí, analizar errores, y colaborar eficazmente con su equipo usando Team Server para compartir y confirmar cambios.
+          </p>
+           <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalModulo3">  <!--botton que tiene el enlace del modulo al modal(ventana emerjente)-->
+            Ver más
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal del Módulo 3 -->
+<div class="modal fade" id="modalModulo3" tabindex="-1" aria-labelledby="modalModulo3Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalModulo3Label">Detalles del Módulo 3</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        
+        <h2>Fase de Desarrollo</h2>
+<p>Después de definir las historias de usuario y crear el wireframe, se inicia la fase de Desarrollo. En esta etapa se priorizan las historias para generar valor rápidamente y se descomponen en tareas concretas, como crear la página de inicio y configurar su estructura para mostrar información importante.</p>
+
+<h2>Planificación de Historias de Usuario</h2>
+<p>Cada <strong>historia de usuario</strong> se analiza para determinar qué tareas deben completarse primero. Por ejemplo, la primera historia de Jimmy consiste en que el administrador pueda acceder y gestionar los datos clave de la empresa, lo que guía la creación de la página de inicio y los botones correspondientes a <em>Cursos</em>, <em>Ubicaciones</em>, <em>Profesores</em> y <em>Aprendices</em>.</p>
+
+<h2>Explorando Mendix Studio Pro</h2>
+<p><strong>Mendix Studio Pro</strong> es un entorno WYSIWYG que permite crear páginas responsivas e intuitivas mediante arrastrar y soltar widgets. Cuenta con:</p>
+<ul>
+    <li><strong>Barra de control superior:</strong> opciones de Archivo, Editar, Ver, Aplicación, Ejecutar, Control de versiones, Idioma y Ayuda.</li>
+    <li><strong>Explorador de Aplicaciones y Explorador de Páginas:</strong> en el lado izquierdo para acceder a todos los recursos.</li>
+    <li><strong>Editor central:</strong> donde se crean y editan páginas y elementos.</li>
+    <li><strong>Paneles Propiedades y Caja de herramientas:</strong> a la derecha para configurar y añadir widgets.</li>
+    <li><strong>Panel inferior:</strong> Cambios, Errores y Bot de Mejores Prácticas para seguimiento y corrección en tiempo real.</li>
+</ul>
+
+<h2>Creación de la Página de Inicio</h2>
+<p>La <strong>página de inicio</strong> es el punto de acceso a todas las secciones de la aplicación. Se personaliza el <strong>título</strong> y se estructura utilizando <strong>cuadrículas de diseño</strong>, que permiten organizar <strong>filas y columnas</strong> de forma <strong>responsiva</strong> para diferentes dispositivos.</p>
+
+<h2>Estructura de Páginas: Columnas, Filas y Contenedores</h2>
+<ul>
+    <li><strong>Cuadrícula de diseño:</strong> organiza la página en filas y columnas. Se pueden añadir múltiples filas y hasta 12 columnas por fila, con diferentes pesos para ajustar el ancho.</li>
+    <li><strong>Contenedores:</strong> agrupan widgets para alinearlos, ocultarlos, estilizar o combinarlos, e incluso se pueden anidar dentro de otros contenedores.</li>
+    <li><strong>Responsividad:</strong> las páginas se adaptan automáticamente a escritorio, tabletas y móviles, con posibilidad de ajustar filas y columnas para cada dispositivo.</li>
+</ul>
+
+<h2>Widgets y Botones</h2>
+<ul>
+    <li>Los <strong>widgets</strong> son elementos de la interfaz, como títulos y botones.</li>
+    <li>Se añaden desde la <strong>Caja de herramientas</strong> al editor y se pueden configurar y estilizar.</li>
+    <li>Los <strong>botones</strong> permiten la <strong>navegación entre páginas</strong>, y su acción se define mediante <em>“Al hacer clic”</em>.</li>
+    <li>Se recomienda usar inicialmente <strong>botones básicos</strong> para configurarlos después según la funcionalidad deseada.</li>
+</ul>
+
+<h2>Creación de Páginas Adicionales</h2>
+<p>Cada botón de la página de inicio se vincula a una <strong>página de resumen</strong> específica (Cursos, Ubicaciones, Profesores, Aprendices). Al crear una página se define:</p>
+<ul>
+    <li><strong>Nombre:</strong> siguiendo convenciones (mayúsculas, guiones bajos, tipo de página).</li>
+    <li><strong>Diseño de navegación:</strong> Atlas_Default para consistencia y navegación principal.</li>
+    <li><strong>Plantilla de página:</strong> por ejemplo, Listas, para preconfigurar widgets y estilos.</li>
+</ul>
+<p>Después se ajustan los títulos y se vinculan los botones correspondientes desde la página de inicio.</p>
+
+<h2>Manejo de Errores</h2>
+<p>Studio Pro muestra <strong>errores en tiempo real</strong> para alertar sobre configuraciones incorrectas, impidiendo que la aplicación se ejecute hasta que se solucionen. Esto asegura que la app esté siempre operativa y ayuda a identificar rápidamente problemas específicos.</p>
+
+<h2>Team Server y Control de Versiones</h2>
+<p><strong>Team Server</strong> es un repositorio que permite <strong>colaborar</strong> y controlar <strong>versiones</strong>:</p>
+<ul>
+    <li>Cada desarrollador trabaja en una <strong>copia local</strong> de la aplicación.</li>
+    <li>Los cambios se <strong>confirman (commit)</strong> para generar nuevas revisiones en el repositorio.</li>
+    <li>Se pueden <strong>actualizar</strong> las copias locales para incorporar cambios de otros miembros del equipo.</li>
+    <li>Se recomienda hacer <strong>commits pequeños</strong>, vinculados a historias de usuario específicas y libres de errores.</li>
+</ul>
+
+<h2>Guardado y Paquetes de Aplicaciones</h2>
+<p>Para preservar y revisar el trabajo, se pueden crear <strong>paquetes de aplicación (.mpk)</strong>:</p>
+<ul>
+    <li>Permiten importar <strong>versiones completas</strong> de la app en Studio Pro.</li>
+    <li>Facilitan la <strong>revisión de avances</strong> y replicar el trabajo en nuevas instancias de la aplicación.</li>
+</ul>
+
+<h2>Evaluacion</h2>
+
+<strong>Pregunta 1:
+Una página es responsiva cuando:</strong>
+<p>Respuesta: Funciona y se ve bien en todos los dispositivos.</p>
+<strong>Pregunta 2:
+¿Cuántas filas puede tener una página?</strong>
+<p>Respuesta: Tantos como necesites.</p>
+<strong>Pregunta 3:
+¿Es posible colocar varios widgets en un contenedor?</strong>
+<p>Respuesta: Verdadero.</p>
+<strong>Pregunta 4:
+Descargaste la última versión del proyecto desde Team Server e hiciste algunos cambios en la aplicación. ¿Qué debes hacer para que los miembros de tu equipo puedan ver los cambios?
+</strong>
+<p>Respuesta: Confirme su aplicación en Team Server.</p>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Tarjeta 4 -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card h-100">
+        <img src="img/4.jpg" class="card-img-top" alt="ERROR">
+        <div class="card-body">
+          <h5 class="card-title">Modulo 4</h5>
+          <p class="card-text">Some quick example text to build on the card title.</p>
+           <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalModulo4">  <!--botton que tiene el enlace del modulo al modal(ventana emerjente)-->
+            Ver más
+        </div>
+      </div>
+    </div>
+
+     <!-- Modal del Módulo 4 -->
+<div class="modal fade" id="modalModulo4" tabindex="-1" aria-labelledby="modalModulo4Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalModulo4Label">Detalles del Módulo 3</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p>Aquí puedes poner información más detallada sobre el Módulo 3.</p>
+        <ul>
+          <li>Temario del módulo</li>
+          <li>Ejemplos y ejercicios</li>
+          <li>Material de apoyo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+     <!-- Tarjeta 5 -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card h-100">
+        <img src="img/5.jpeg" class="card-img-top" alt="ERROR">
+        <div class="card-body">
+          <h5 class="card-title">Modulo 5</h5>
+          <p class="card-text">Some quick example text to build on the card title.</p>
+           <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalModulo5">  <!--botton que tiene el enlace del modulo al modal(ventana emerjente)-->
+            Ver más
+        </div>
+      </div>
+    </div>
+
+     <!-- Modal del Módulo 5 -->
+<div class="modal fade" id="modalModulo5" tabindex="-1" aria-labelledby="modalModulo5Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalModulo5Label">Detalles del Módulo 3</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p>Aquí puedes poner información más detallada sobre el Módulo 3.</p>
+        <ul>
+          <li>Temario del módulo</li>
+          <li>Ejemplos y ejercicios</li>
+          <li>Material de apoyo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+     <!-- Tarjeta 6 -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card h-100">
+        <img src="img/6.jpeg" class="card-img-top" alt="ERROR">
+        <div class="card-body">
+          <h5 class="card-title">Modulo 6</h5>
+          <p class="card-text">Some quick example text to build on the card title.</p>
+           <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalModulo6">  <!--botton que tiene el enlace del modulo al modal(ventana emerjente)-->
+            Ver más
+        </div>
+      </div>
+    </div>
+
+     <!-- Modal del Módulo 6 -->
+<div class="modal fade" id="modalModulo6" tabindex="-1" aria-labelledby="modalModulo6Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalModulo6Label">Detalles del Módulo 3</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p>Aquí puedes poner información más detallada sobre el Módulo 3.</p>
+        <ul>
+          <li>Temario del módulo</li>
+          <li>Ejemplos y ejercicios</li>
+          <li>Material de apoyo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Tarjeta 7 -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card h-100">
+        <img src="img/7.jpeg" class="card-img-top" alt="ERROR">
+        <div class="card-body">
+          <h5 class="card-title">Modulo 7</h5>
+          <p class="card-text">Some quick example text to build on the card title.</p>
+           <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalModulo7">  <!--botton que tiene el enlace del modulo al modal(ventana emerjente)-->
+            Ver más
+        </div>
+      </div>
+    </div>
+
+     <!-- Modal del Módulo 7 -->
+<div class="modal fade" id="modalModulo7" tabindex="-1" aria-labelledby="modalModulo7Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalModulo7Label">Detalles del Módulo 3</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p>Aquí puedes poner información más detallada sobre el Módulo 3.</p>
+        <ul>
+          <li>Temario del módulo</li>
+          <li>Ejemplos y ejercicios</li>
+          <li>Material de apoyo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Tarjeta 8 -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card h-100">
+        <img src="img/8.jpg" class="card-img-top" alt="ERROR">
+        <div class="card-body">
+          <h5 class="card-title">Modulo 8</h5>
+          <p class="card-text">Some quick example text to build on the card title.</p>
+           <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalModulo8">  <!--botton que tiene el enlace del modulo al modal(ventana emerjente)-->
+            Ver más
+        </div>
+      </div>
+    </div>
+
+     <!-- Modal del Módulo 8 -->
+<div class="modal fade" id="modalModulo8" tabindex="-1" aria-labelledby="modalModulo8Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalModulo8Label">Detalles del Módulo 3</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p>Aquí puedes poner información más detallada sobre el Módulo 3.</p>
+        <ul>
+          <li>Temario del módulo</li>
+          <li>Ejemplos y ejercicios</li>
+          <li>Material de apoyo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Tarjeta 9 -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card h-100">
+        <img src="img/9.jpg" class="card-img-top" alt="ERROR">
+        <div class="card-body">
+          <h5 class="card-title">Modulo 9</h5>
+          <p class="card-text">Some quick example text to build on the card title.</p>
+           <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalModulo9">  <!--botton que tiene el enlace del modulo al modal(ventana emerjente)-->
+            Ver más
+        </div>
+      </div>
+    </div>
+
+     <!-- Modal del Módulo 9 -->
+<div class="modal fade" id="modalModulo9" tabindex="-1" aria-labelledby="modalModulo9Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalModulo9Label">Detalles del Módulo 3</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p>Aquí puedes poner información más detallada sobre el Módulo 3.</p>
+        <ul>
+          <li>Temario del módulo</li>
+          <li>Ejemplos y ejercicios</li>
+          <li>Material de apoyo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Tarjeta 10 -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card h-100">
+        <img src="img/10.jpeg" class="card-img-top" alt="ERROR">
+        <div class="card-body">
+          <h5 class="card-title">Modulo 10</h5>
+          <p class="card-text">Some quick example text to build on the card title.</p>
+           <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalModulo10">  <!--botton que tiene el enlace del modulo al modal(ventana emerjente)-->
+            Ver más
+        </div>
+      </div>
+    </div>
+
+     <!-- Modal del Módulo 10 -->
+<div class="modal fade" id="modalModulo10" tabindex="-1" aria-labelledby="modalModulo10Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalModulo10Label">Detalles del Módulo 3</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p>Aquí puedes poner información más detallada sobre el Módulo 3.</p>
+        <ul>
+          <li>Temario del módulo</li>
+          <li>Ejemplos y ejercicios</li>
+          <li>Material de apoyo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Tarjeta 11 -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card h-100">
+        <img src="img/11.webp" class="card-img-top" alt="ERROR">
+        <div class="card-body">
+          <h5 class="card-title">Modulo 11</h5>
+          <p class="card-text">Some quick example text to build on the card title.</p>
+           <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalModulo11">  <!--botton que tiene el enlace del modulo al modal(ventana emerjente)-->
+            Ver más
+        </div>
+      </div>
+    </div>
+
+ <!-- Modal del Módulo 11 -->
+<div class="modal fade" id="modalModulo11" tabindex="-1" aria-labelledby="modalModulo11Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalModulo11Label">Detalles del Módulo 3</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p>Aquí puedes poner información más detallada sobre el Módulo 3.</p>
+        <ul>
+          <li>Temario del módulo</li>
+          <li>Ejemplos y ejercicios</li>
+          <li>Material de apoyo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+  </div>
+</div>
+
+
+<!-- Footer -->
+<footer class="bg-primary text-white py-4">
+  <div class="container">
+
+    <!-- Contenedores centrados -->
+    <div class="row justify-content-center text-center">
+
+      <!-- Contenedor 1 -->
+      <div class="col-12 col-md-3 mb-3 ">
+        <h5>Aviso Legal</h5>
+        <p>Puedes consultar los términos <br>
+           legales y de uso en la página <br>
+           oficial de Mendix:</p>
+        <a href="https://www.mendix.com/legal/" target="_blank" rel="noopener noreferrer" class="text-white">Página oficial</a>
+      </div>
+
+      <!-- Contenedor 2 -->
+      <div class="col-12 col-md-3 mb-3 ">
+        <h5>Política de Privacidad</h5>
+        <p>Consulta cómo Mendix maneja <br>
+          tus datos personales.</p>
+        <a href="https://www.mendix.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" class="text-white">Leer más</a>
+      </div>
+
+      <!-- Contenedor 3 -->
+      <div class="col-12 col-md-3 mb-3 ">
+        <h5>Contacto</h5>
+        <p>¿Tienes dudas o preguntas? <br>
+           Contáctanos.</p>
+        <a href="https://www.mendix.com/contact/" target="_blank" rel="noopener noreferrer" class="text-white">Página de contacto</a>
+      </div>
+
+    </div>
+
+    <!-- Íconos de redes sociales centrados -->
+    <div class="d-flex justify-content-center mt-3">
+      <a href="https://www.facebook.com/mendix/" target="_blank" class="me-3">
+        <img src="img/facebook.png" alt="Facebook" height="40" width="40" />
+      </a>
+      <a href="https://twitter.com/mendix" target="_blank" class="me-3">
+        <img src="img/twitter.png" alt="Twitter" height="40" width="40" />
+      </a>
+      <a href="https://www.youtube.com/watch?v=Gtb_tbMdP6Y&list=PLco1XUMELxA3dq9VrYBLj1s1QNZN8xbmM" target="_blank">
+        <img src="img/youtube.png" alt="YouTube" height="40" width="40" />
+      </a>
+    </div>
+
+    <!-- Pie de página -->
+    <div class="text-center mt-3">
+      &copy; 2025 MiWeb. Todos los derechos reservados.
+    </div>
+
+  </div>
+</footer>
+
+<!-- CSS -->
+<style>
+  .justify-text {
+    text-align: justify;
+  }
+</style>
+
+
+
+<!-- Bootstrap JS responde a los botones de los modales -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
