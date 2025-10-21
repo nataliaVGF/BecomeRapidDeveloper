@@ -9,30 +9,41 @@
 </head>
 <body>
 
+
+
+
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary"> <!--NAVBAR responsiva -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
   <div class="container-fluid">
-    <img src="img/mendix.png"  width="50" height="50"  alt="ERROR">
-     <a class="navbar-brand text-white fw-bold fs-2" href="#">MENDIX</a>
+    <!-- Logo -->
+    <img src="img/mendix.png" width="50" height="50" alt="Mendix Logo" class="me-2">
+    <a class="navbar-brand text-white fw-bold fs-2" href="https://www.mendix.com/" target="_blank">
+      MENDIX
+    </a>
+
+    <!-- boton-->
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
       aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
+
+    <!-- links -->
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Inicio</a>
+          <a class="nav-link active" aria-current="page" href="https://www.mendix.com/">Inicio</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#">Servicios</a>
+          <a class="nav-link" href="https://www.mendix.com/low-code-platform/">Servicios</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#">Contacto</a>
+          <a class="nav-link" href="https://www.mendix.com/contact/">Contacto</a>
         </li>
       </ul>
     </div>
   </div>
 </nav>
+
 
 <!--Imagen de fondo-->
 <div class="container-fluid p-0">
@@ -405,7 +416,7 @@ Descargaste la última versión del proyecto desde Team Server e hiciste algunos
         <img src="img/4.jpg" class="card-img-top" alt="ERROR">
         <div class="card-body">
           <h5 class="card-title">Modulo 4</h5>
-          <p class="card-text">Some quick example text to build on the card title.</p>
+          <p class="card-text">Este módulo enseña a crear aplicaciones dinámicas en Mendix usando el Domain Model para estructurar datos en entidades y atributos. Aprenderás a conectar páginas con estos datos, mostrar información en galerías, configurar navegación, ejecutar la aplicación y crear funcionalidades CRUD mediante botones y páginas especializadas para agregar y editar objetos de manera eficiente.</p>
            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalModulo4">  <!--botton que tiene el enlace del modulo al modal(ventana emerjente)-->
             Ver más
         </div>
@@ -417,16 +428,155 @@ Descargaste la última versión del proyecto desde Team Server e hiciste algunos
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="modalModulo4Label">Detalles del Módulo 3</h5>
+        <h5 class="modal-title" id="modalModulo4Label">Detalles del Módulo 4</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
       </div>
       <div class="modal-body">
-        <p>Aquí puedes poner información más detallada sobre el Módulo 3.</p>
-        <ul>
-          <li>Temario del módulo</li>
-          <li>Ejemplos y ejercicios</li>
-          <li>Material de apoyo</li>
-        </ul>
+        <h3>Learning Objectives (Objetivos de Aprendizaje)</h3>
+<p>Este tema establece las metas del módulo. Al finalizarlo, serás capaz de:</p>
+<ul>
+  <li>Mostrar datos dinámicos en tu aplicación</li>
+  <li>Comprender y utilizar el <strong>Domain Model</strong> (Modelo de Dominio)</li>
+  <li>Crear y configurar <strong>entidades</strong> y sus <strong>atributos</strong></li>
+  <li>Conectar la interfaz de usuario (páginas) con los datos</li>
+  <li>Ejecutar y navegar por tu aplicación</li>
+  <li>Crear nuevas páginas para <strong>añadir y editar objetos</strong> (registros de datos)</li>
+</ul>
+<br>
+
+<h3>4.1 Dynamic Data on Pages (Datos Dinámicos en Páginas)</h3>
+<p><strong>Concepto Clave:</strong> Cómo pasar de una aplicación estática (con texto fijo) a una dinámica (que muestra datos de una base de datos).</p>
+<ul>
+  <li>Las aplicaciones Mendix se construyen para mostrar y manipular datos reales</li>
+  <li>Los datos se almacenan en <strong>entidades</strong> (como tablas en una base de datos)</li>
+  <li>Las páginas obtienen estos datos a través de un <strong>Data Source</strong> (Fuente de Datos)</li>
+  <li>Los elementos de la página se "conectan" a los atributos de estas entidades para mostrar sus valores</li>
+</ul>
+<br>
+
+<h3>4.2 The Domain Model (El Modelo de Dominio)</h3>
+<p><strong>Concepto Clave:</strong> El "mapa" o esquema de datos de tu aplicación.</p>
+<ul>
+  <li>El <strong>Domain Model</strong> es una representación visual de la estructura de datos</li>
+  <li>Está compuesto por <strong>Entidades</strong> (conceptos del negocio como "Cliente" o "Producto")</li>
+  <li>Incluye <strong>Asociaciones</strong> (relaciones entre entidades)</li>
+  <li>Cada entidad tiene <strong>Atributos</strong> (propiedades o campos)</li>
+  <li>Es el núcleo central de datos sobre el que se construye toda la aplicación</li>
+</ul>
+<br>
+
+<h3>4.3 & 4.3.1 Attribute Types (Tipos de Atributos)</h3>
+<p><strong>Concepto Clave:</strong> Los diferentes tipos de datos que puede almacenar un atributo.</p>
+<ul>
+  <li><strong>AutoNumber:</strong> Número único generado automáticamente</li>
+  <li><strong>Binary:</strong> Para almacenar archivos (imágenes, documentos)</li>
+  <li><strong>Boolean:</strong> Valor Verdadero/Falso (Sí/No)</li>
+  <li><strong>DateTime:</strong> Para almacenar fechas y horas</li>
+  <li><strong>Decimal:</strong> Números con decimales (precios)</li>
+  <li><strong>Enumeration (Enum):</strong> Lista predefinida de opciones</li>
+  <li><strong>Hash String:</strong> Para contraseñas encriptadas</li>
+  <li><strong>Integer:</strong> Números enteros</li>
+  <li><strong>Long String:</strong> Para textos largos (descripciones)</li>
+  <li><strong>String:</strong> Para textos cortos (nombres)</li>
+</ul>
+<br>
+
+<h3>4.4 Display Dynamic Data (Mostrar Datos Dinámicos)</h3>
+<p><strong>Concepto Clave:</strong> La práctica de conectar los elementos de la página con los datos del Domain Model.</p>
+<ul>
+  <li>Utilizar <strong>widgets</strong> como <strong>Data View</strong> (para un solo objeto)</li>
+  <li>Usar <strong>List View</strong> o <strong>Gallery</strong> (para listas de objetos)</li>
+  <li>Configurar el <strong>Data Source</strong> para que apunte a la entidad correcta</li>
+</ul>
+<br>
+
+<h3>4.4.1 Create and Connect Entities (Crear y Conectar Entidades)</h3>
+<p><strong>Concepto Clave:</strong> Cómo crear una entidad en el Domain Model y luego usarla en una página.</p>
+<ul>
+  <li>Crear una nueva entidad en el Domain Model (ej: <code>Product</code>)</li>
+  <li>Añadir los atributos necesarios (ej: <code>Name</code>, <code>Price</code>)</li>
+  <li>En la página, configurar un widget para que use la entidad como fuente de datos</li>
+</ul>
+<br>
+
+<h3>4.4.2 Connect the Galleries (Conectar las Galerías)</h3>
+<p><strong>Concepto Clave:</strong> Cómo enlazar los elementos visuales de una galería con los atributos específicos de una entidad.</p>
+<ul>
+  <li>Una <strong>Gallery</strong> tiene un "template" que se repite para cada objeto</li>
+  <li>Dentro del template se colocan widgets (cuadros de texto, imágenes)</li>
+  <li>Cada widget se conecta a un atributo específico de la entidad</li>
+  <li>Ejemplo: un cuadro de texto conectado al atributo <code>Name</code> de <code>Product</code></li>
+</ul>
+<br>
+
+<h3>4.5 Run your App (Ejecutar tu Aplicación)</h3>
+<p><strong>Concepto Clave:</strong> Cómo probar la aplicación para ver los cambios en acción.</p>
+<ul>
+  <li>Hacer clic en el botón <strong>Run</strong> en Mendix Studio Pro</li>
+  <li>La aplicación se despliega en un entorno de prueba</li>
+  <li>Permite interactuar con la aplicación como usuario final</li>
+  <li>Es fundamental ejecutar frecuentemente para verificar el funcionamiento</li>
+</ul>
+<br>
+
+<h3>4.6 & 4.6.1 The Navigation Menu (El Menú de Navegación)</h3>
+<p><strong>Concepto Clave:</strong> Cómo los usuarios se mueven entre las diferentes páginas de la aplicación.</p>
+<ul>
+  <li>El <strong>Navigation Menu</strong> es la estructura de navegación principal</li>
+  <li>Se configura en el <strong>Navigation Editor</strong> de Mendix</li>
+  <li>Crear un nuevo menú de navegación</li>
+  <li>Añadir elementos de menú que apunten a páginas específicas</li>
+</ul>
+<br>
+
+<h3>4.7 Objects (Objetos)</h3>
+<p><strong>Concepto Clave:</strong> La diferencia entre una <strong>Entidad</strong> (la definición) y un <strong>Objeto</strong> (la instancia o registro).</p>
+<ul>
+  <li><strong>Entidad:</strong> La "plantilla" o definición (ej: <code>Cliente</code>)</li>
+  <li><strong>Objeto:</strong> Instancia específica de esa entidad (registro concreto)</li>
+  <li>Explica cómo se crean, almacenan y manipulan estos objetos</li>
+</ul>
+<br>
+
+<h3>4.7.1 Use Buttons to Create Objects (Usar Botones para Crear Objetos)</h3>
+<p><strong>Concepto Clave:</strong> Cómo permitir a los usuarios crear nuevos registros desde la interfaz.</p>
+<ul>
+  <li>Añadir un <strong>botón</strong> a una página</li>
+  <li>Configurar la acción <strong>Create Object</strong> (Crear Objeto)</li>
+  <li>El botón crea un nuevo objeto de la entidad especificada</li>
+  <li>Normalmente abre una página para editar el nuevo objeto</li>
+</ul>
+<br>
+
+<h3>4.8 & 4.8.1 New/Edit Pages (Páginas de Nuevo/Editar)</h3>
+<p><strong>Concepto Clave:</strong> Cómo diseñar páginas específicas para que los usuarios introduzcan o modifiquen datos.</p>
+<ul>
+  <li>Páginas para capturar información de nuevos objetos</li>
+  <li>Páginas para modificar objetos existentes</li>
+  <li>Uso del widget <strong>Data View</strong> para cargar y guardar datos</li>
+  <li>Crear páginas configuradas como <strong>Form</strong> (Formulario)</li>
+  <li>Utilizar <strong>Input Widgets</strong> conectados a los atributos</li>
+</ul>
+<br>
+<h3>Cuestionario</h3>
+<br>
+<h4>Pregunta 1</h4>
+<p>Una vista de lista es un widget que se utiliza para</p>
+<p>Mostrar datos dinámicos</p>
+
+<h4>Pregunta 2</h4>
+<p>El valor 1.23 podría almacenarse en un atributo del tipo:</p>
+<p>Decimal</p>
+
+<h4>Pregunta 3</h4>
+<p>El tipo de atributo Enumeración se utiliza para almacenar:</p>
+<p>Una lista de valores predefinidos</p>
+
+<h4>Pregunta 4</h4>
+<p>¿Qué nombre debe utilizar para una entidad que representa un informe de mantenimiento?</p>
+<p>Informe de mantenimiento</p>
+        
+        
       </div>
     </div>
   </div>
@@ -679,9 +829,10 @@ Descargaste la última versión del proyecto desde Team Server e hiciste algunos
   </div>
 </div>
 
+<br><br>
 
 <!-- Footer -->
-<footer class="bg-primary text-white py-4">
+<footer class="bg-primary text-white py-3">
   <div class="container">
 
     <!-- Contenedores centrados -->
@@ -729,7 +880,7 @@ Descargaste la última versión del proyecto desde Team Server e hiciste algunos
 
     <!-- Pie de página -->
     <div class="text-center mt-3">
-      &copy; 2025 MiWeb. Todos los derechos reservados.
+      &copy; 2025 WebMendix. Todos los derechos reservados.
     </div>
 
   </div>
