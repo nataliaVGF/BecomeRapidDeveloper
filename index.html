@@ -589,7 +589,7 @@ Descargaste la última versión del proyecto desde Team Server e hiciste algunos
         <img src="img/5.jpeg" class="card-img-top" alt="ERROR">
         <div class="card-body">
           <h5 class="card-title">Modulo 5</h5>
-          <p class="card-text">Some quick example text to build on the card title.</p>
+          <p class="card-text">Este módulo establece las metas de aprendizaje que alcanzarás al completarlo. Su objetivo principal es que comprendas el propósito y la funcionalidad específicos que se van a desarrollar.</p>
            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalModulo5">  <!--botton que tiene el enlace del modulo al modal(ventana emerjente)-->
             Ver más
         </div>
@@ -601,16 +601,56 @@ Descargaste la última versión del proyecto desde Team Server e hiciste algunos
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="modalModulo5Label">Detalles del Módulo 3</h5>
+        <h5 class="modal-title" id="modalModulo5Label">Detalles del Módulo 5</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
       </div>
       <div class="modal-body">
-        <p>Aquí puedes poner información más detallada sobre el Módulo 3.</p>
-        <ul>
-          <li>Temario del módulo</li>
-          <li>Ejemplos y ejercicios</li>
-          <li>Material de apoyo</li>
-        </ul>
+        <h3>5.1.1 - Añadir una Nueva Entidad al Modelo de Dominio</h3>
+<p>Esto es lo básico para crear las "tablas" de la aplicación. Abres el Domain Model desde tu módulo y arrastras la herramienta "Entity" para crear una nueva. Lo importante es darle un nombre que tenga sentido, como "Training_Event" para los eventos de formación, y luego empezar a agregarle sus atributos o propiedades, como "Name" (Texto), "StartDate" (Fecha y Hora) y "Description" (Texto). Básicamente, aquí defines qué datos vas a guardar.</p>
+
+<h3>5.2.1 - Añadir Asociaciones</h3>
+<p>Una vez que tienes varias entidades, necesitas conectarlas. Por ejemplo, un "Evento" puede tener muchos "Participantes". Para eso se crea una asociación, que es simplemente arrastrar una línea entre dos entidades en el Domain Model. Tienes que elegir el tipo de relación, si es uno-a-muchos o muchos-a-muchos, y nombrar los extremos de la asociación. Esto es clave para luego poder acceder a los datos relacionados, como ver la lista de participantes desde la página de un evento.</p>
+
+<h3>5.2.2 - Crear Vista General de Eventos de Formación</h3>
+<p>Aquí pasas a crear la pantalla que muestra una lista de todos los eventos. Usas una plantilla que tenga un "Data Grid" (una tabla). Lo fundamental es configurar la fuente de datos de ese grid para que sea la entidad "Training_Event", lo que hará que muestre automáticamente todos los eventos que existan en la base de datos. Luego, vas añadiendo columnas al grid y en cada una colocas un widget de texto o fecha enlazado a un atributo de la entidad, como el nombre o la fecha de inicio. Finalmente, añades esta página al menú de navegación.</p>
+
+<h3>5.2.3 - Usar Asociaciones en Parámetros</h3>
+<p>Esto es muy útil para hacer que las páginas sean dinámicas. Aprendes a configurar una página para que reciba un objeto como parámetro, por ejemplo, un "Participante" específico. Luego, dentro de esa página, puedes usar un Data Grid cuya fuente de datos no sea "Toda la base de datos", sino la asociación que tiene ese participante con los eventos (por ejemplo, `Participant_TrainingEvent`). Así, el grid solo muestra los eventos relacionados con ese participante en concreto. También se usa para pasar un objeto a una página de detalles cuando haces clic en un botón "Ver" o "Editar".</p>
+
+<h3>5.2.4 - Crear Página Nuevo/Editar para Eventos</h3>
+<p>Esta es la página de formulario para crear eventos nuevos o editar los existentes. Creas una nueva página y arrastras la entidad "Training_Event" para establecerla como el contexto de datos. Si la configuras como "Nuevo objeto", el formulario estará vacío para crear. Si recibe un "Objeto existente" por parámetro, se cargarán los datos para editar. Luego, solo tienes que colocar los campos (cajas de texto, selectores de fecha) y enlazar cada uno a un atributo de la entidad. Los botones de "Guardar" y "Cancelar" se configuran para confirmar los cambios o deshacerlos y cerrar la página.</p>
+
+<h3>5.2.5 - Añadir Eventos desde la Página de Inicio</h3>
+<p>Es un punto simple de usabilidad. Consiste en poner un botón o enlace en la página principal de la aplicación que diga "Crear Nuevo Evento" o algo similar. En la acción "On Click" de ese botón, configuras la navegación para que abra la página de "Nuevo/Editar Evento" que creaste antes, asegurándote de que lo haga en modo "Crear" (con un nuevo objeto vacío). Así el usuario no tiene que navegar por menús para encontrar la opción de crear.</p>
+
+<h3>5.3.1 - Extender el Modelo de Dominio</h3>
+<p>Cuando los requisitos cambian o crecen, tienes que modificar tu modelo de datos. Esta lección muestra cómo volver al Domain Model y ampliarlo. Puedes hacer dos cosas: agregar nuevos atributos a una entidad existente (por ejemplo, añadir un campo "Location" a "Training_Event") o crear entidades completamente nuevas (como "Instructor") y luego conectarlas con asociaciones a las entidades que ya tenías. Es una forma de evolucionar la aplicación sin romper lo que ya funciona.</p>
+
+<h3>5.4.1 - Crear una Página de Registro</h3>
+<p>Aquí se construye la funcionalidad específica para que un participante se registre en un evento. Normalmente necesitas una entidad "Registration" o "Inscripción" que una a "Participant" con "Training_Event". La página de registro es un formulario cuyo contexto de datos es un nuevo objeto de esta entidad "Registration". En el formulario, usas widgets de selección (como un desplegable) que permiten al usuario elegir el evento y el participante, y estos se enlazan a las asociaciones de la inscripción.</p>
+
+<h3>5.4.2 - Cómo Anidar Datos</h3>
+<p>Esta técnica es para mostrar información de dos entidades relacionadas en una sola pantalla. Por ejemplo, en la página de detalle de un "Evento", puedes mostrar no solo los datos del evento, sino también una lista (un Data Grid) de todos los "Participantes" inscritos en él. Para hacerlo, el Data Grid de participantes no se alimenta de la base de datos general, sino de la asociación que tiene el Evento con las Inscripciones o directamente con los Participantes. Así ves la información maestra y el detalle anidado juntos.</p>
+
+<h3>5.4.3 - Crear Página Nuevo/Editar para Registros</h3>
+<p>Es exactamente lo mismo que la 5.2.4, pero aplicado a la entidad "Registration". Creas una página de formulario que acepta un objeto "Registration" (nuevo o existente). En el formulario, aseguras de tener campos o selectores que permitan elegir el "Training_Event" y el "Participant", enlazándolos a las asociaciones correspondientes de la inscripción. Al guardar, se crea o actualiza el registro, estableciendo oficialmente la relación entre esa persona y ese evento en el sistema.</p>
+    
+
+
+<h2>Evaluacion</h2>
+
+<h3>Pregunta 1</h3>
+<p>Una conexión entre dos entidades en Mendix se llama:</p>
+<p><strong>Tu respuesta:</strong> Una asociación</p>
+
+<h3>Pregunta 2</h3>
+<p>¿Qué se consigue con los datos anidados?</p>
+<p><strong>Tu respuesta:</strong> Limita los datos de un widget en el contexto del otro.</p>
+
+<h3>Pregunta 3</h3>
+<p>¿Cómo se anidan los datos?</p>
+<p><strong>Tu respuesta:</strong> Al colocar un widget de vista de lista o de galería dentro de una vista de datos.</p>
+
       </div>
     </div>
   </div>
@@ -623,7 +663,7 @@ Descargaste la última versión del proyecto desde Team Server e hiciste algunos
         <img src="img/6.jpeg" class="card-img-top" alt="ERROR">
         <div class="card-body">
           <h5 class="card-title">Modulo 6</h5>
-          <p class="card-text">Some quick example text to build on the card title.</p>
+          <p class="card-text">Al completar este módulo, habrás adquirido los conocimientos esenciales para crear aplicaciones básicas en Mendix. Podrás manejar el entorno de desarrollo, modelar datos simples, diseñar interfaces y configurar la navegación, sentando las bases para desarrollar funcionalidades más avanzadas.</p>
            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalModulo6">  <!--botton que tiene el enlace del modulo al modal(ventana emerjente)-->
             Ver más
         </div>
@@ -635,16 +675,68 @@ Descargaste la última versión del proyecto desde Team Server e hiciste algunos
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="modalModulo6Label">Detalles del Módulo 3</h5>
+        <h5 class="modal-title" id="modalModulo6Label">Detalles del Módulo 6</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
       </div>
       <div class="modal-body">
-        <p>Aquí puedes poner información más detallada sobre el Módulo 3.</p>
-        <ul>
-          <li>Temario del módulo</li>
-          <li>Ejemplos y ejercicios</li>
-          <li>Material de apoyo</li>
-        </ul>
+          <h3>6.1 Introduction to Logic</h3>
+<p>Este apartado “Introduction to Logic” aborda el fundamento de cómo el sistema de Mendix Studio Pro permite incorporar <strong>lógica</strong> en una aplicación mediante <strong>elementos visuales</strong>, en lugar de depender únicamente de <strong>código tradicional</strong>. Se explica que, aunque ya sea posible crear <strong>páginas, modelos de dominio y navegación básica</strong> sin mucha programación, para que una aplicación sea realmente <strong>funcional, inteligente y alineada con los procesos de negocio</strong>, se necesita definir lógica que realice acciones como <strong>crear o actualizar objetos</strong>, <strong>mostrar páginas</strong>, <strong>hacer elecciones condicionales</strong>, <strong>ejecutar micro‑procesos</strong> y <strong>coordinar flujos de datos</strong>. Esta introducción prepara el terreno para entender los <strong>flujos de trabajo</strong> como <strong>Microflow, Nanoflow y Workflow</strong>, sus <strong>diferencias</strong>, cuándo usar cada uno, y cómo encajan dentro de una estrategia de <strong>desarrollo de aplicaciones low‑code</strong>. La clave está en que la <strong>lógica</strong> no solo <strong>automatiza tareas repetitivas</strong>, sino que también hace que la aplicación sea <strong>mantenible, extensible y comprensible</strong> para diferentes roles del equipo de desarrollo.</p>
+
+<h3>6.2 Microflows, Nanoflows, Workflows</h3>
+<p>En “Microflows, Nanoflows, Workflows” se profundiza en cada una de estas tres tecnologías de <strong>lógica</strong> que la plataforma Mendix ofrece.</p>
+<ul>
+<li><strong>Microflows:</strong> Son flujos visuales que corren del lado del servidor (o dentro del contexto de la lógica backend) y pueden manejar cosas como <strong>creación/modificación de objetos</strong>, <strong>llamadas a servicios externos</strong>, <strong>manejo de transacciones</strong>, etc.</li>
+<li><strong>Nanoflows:</strong> Corren en el cliente, lo que los hace adecuados para lógica que debe ejecutarse directamente en el <strong>dispositivo del usuario</strong> o en <strong>modo offline</strong>. Tienen algunas limitaciones en comparación con los microflows (por ejemplo, no soportan ciertas acciones del servidor, no usan transacciones de la misma manera).</li>
+<li><strong>Workflows:</strong> Representan procesos de negocio a más largo plazo que pueden involucrar múltiples <strong>participantes</strong>, <strong>tareas de usuario</strong>, <strong>pausas</strong> y <strong>reanudaciones</strong>. A diferencia de los micro/nanoflows, un workflow puede “esperar” una acción del usuario o un evento externo para continuar.</li>
+</ul>
+<p>Este apartado muestra cómo elegir el enfoque correcto según el <strong>escenario</strong> (¿lógica rápida en cliente? ¿lógica compleja en servidor? ¿un proceso de negocio multietapa?). Además, se explica cómo estos elementos se integran en la <strong>arquitectura de la aplicación</strong>, cómo afectan el <strong>rendimiento</strong>, los <strong>permisos</strong>, la <strong>escalabilidad</strong> y la <strong>mantenibilidad</strong>.</p>
+
+<h3>6.3 Example of a Microflow</h3>
+<p>“Example of a Microflow” presenta un caso práctico que ilustra cómo aplicar un <strong>microflow</strong> en la vida real dentro de la aplicación. Se modela visualmente un proceso que gestiona la <strong>programación de un evento de entrenamiento</strong>, precargando <strong>datos</strong>, validando <strong>entradas</strong>, calculando <strong>fechas de finalización</strong> y guardando el <strong>evento</strong>. Este ejemplo demuestra cómo los <strong>microflows</strong> orquestan múltiples pasos: <strong>inicio → decisión → acciones → mostrar resultado o navegar a página</strong>. Se enfatiza la importancia de estructurar bien el microflow: <strong>nombres descriptivos, parámetros de entrada/salida, manejo de errores</strong>, y mantenerlo <strong>entendible</strong> para otros desarrolladores o stakeholders.</p>
+
+<h3>6.4 Elements of a Microflow</h3>
+<p>En “Elements of a Microflow” se desglosan los componentes que componen un <strong>microflow</strong> en Mendix y cómo utilizarlos correctamente. Entre los elementos típicos se encuentran:</p>
+<ul>
+<li><strong>Eventos de inicio y fin:</strong> qué disparador lanza el microflow y cómo termina.</li>
+<li><strong>Flujo (flow):</strong> las conexiones que unen las actividades, decisiones, loops.</li>
+<li><strong>Decisiones:</strong> puntos donde el flujo se ramifica según condiciones.</li>
+<li><strong>Actividades (activities):</strong> acciones específicas que el microflow realiza, como crear objeto, cambiar objeto, llamar otro microflow, mostrar página, etc.</li>
+<li><strong>Loops:</strong> iteraciones sobre listas de objetos.</li>
+<li><strong>Parámetros de entrada y salida:</strong> permiten reutilización y modularización del microflow.</li>
+<li><strong>Anotaciones:</strong> comentarios que ayudan a otros desarrolladores a entender el microflow.</li>
+</ul>
+<p>También se habla de <strong>buenas prácticas</strong>: mantener los microflows compactos, usar <strong>nombres claros</strong>, dividir en <strong>sub‑microflows</strong> cuando crecen demasiado, y usar actividades de <strong>error/manejo de excepciones</strong> para asegurar que el sistema sea robusto.</p>
+
+<h3>6.4.1  Use a Microflow to Schedule a Training Event from the Course Overview</h3>
+<p>Este subtítulo describe una tarea concreta: usar un <strong>microflow</strong> para permitir que el usuario, desde la <strong>página de resumen del curso</strong>, programe un <strong>evento de entrenamiento</strong>. Se explica cómo el microflow se activa, recibe el <strong>curso preseleccionado</strong> como parámetro, crea un <strong>objeto evento</strong> con datos predeterminados, guarda el evento y posiblemente navega a una <strong>pantalla de confirmación</strong>. Se destacan aspectos como validar si ya existe un evento similar, calcular la fecha de finalización y notificar al usuario.</p>
+
+<h3>6.4.2 Configure Microflow Activities</h3>
+<p>En “Configure Microflow Activities” se profundiza en la <strong>configuración detallada</strong> de cada actividad dentro de un microflow. Se enseña cómo definir correctamente acciones como <strong>Crear objeto, Cambiar objeto, Llamar microflow, Mostrar página, Iterar sobre lista, Decision y Loop</strong>. Se tratan temas como la <strong>gestión de errores</strong>, la <strong>actualización de UI</strong> y cómo evitar <strong>efectos colaterales indeseados</strong>. Se subrayan <strong>buenas prácticas</strong>: usar <strong>variables temporales</strong>, <strong>modularizar flujo</strong> y <strong>documentar microflows</strong> para facilitar mantenimiento.</p>
+
+<h3>6.5  Mendix Logic Recommender</h3>
+<p>La sección “Mendix Logic Recommender” analiza una funcionalidad que sugiere <strong>patrones, buenas prácticas</strong> o incluso opciones automáticas para lógica dentro de Mendix. El <strong>Logic Recommender</strong> puede ofrecer plantillas de microflows preconfigurados, sugerencias sobre cómo estructurar lógica según el dominio del problema, y guías integradas para garantizar que la lógica esté alineada con el <strong>modelo de datos, seguridad y arquitectura</strong>. Esto acelera el desarrollo, reduce errores y fomenta <strong>consistencia en microflows</strong>.</p>
+
+<h3>6.6  Summary</h3>
+<p>En “Summary” se recoge todo lo aprendido en el módulo: cómo introducir <strong>lógica</strong> en Mendix, las diferencias y usos de <strong>microflows, nanoflows y workflows</strong>; cómo diseñar un <strong>microflow</strong> mediante elementos bien estructurados; cómo aplicar un ejemplo concreto (programar un evento); cómo configurar actividades de microflow de forma detallada; y cómo utilizar herramientas como <strong>Logic Recommender</strong> para mejorar la calidad del desarrollo. Se enfatiza que la <strong>lógica</strong> es el corazón de las aplicaciones útiles y escalables, y que dominar estos componentes permite pasar de una aplicación básica a una aplicación rica en funcionalidades, con buen rendimiento, mantenible y construida con <strong>buenas prácticas low‑code</strong>.</p>
+
+<h3>Evaluación</h3>
+
+<h4>Pregunta 1</h4>
+<p>¿Qué son los microflujos?</p>
+<p><strong>Tu respuesta:</strong> La lógica personalizada de una aplicación Mendix</p>
+
+<h4>Pregunta 2</h4>
+<p>¿Cuáles son tres elementos de microflujo?</p>
+<p><strong>Tu respuesta:</strong> Actividad, Evento final, Parámetro</p>
+
+<h4>Pregunta 3</h4>
+<p>¿Cuántos eventos de inicio puede tener un microflujo?</p>
+<p><strong>Tu respuesta:</strong> Uno</p>
+
+<h4>Pregunta 4</h4>
+<p>Los microflujos pueden activarse mediante:</p>
+<p><strong>Tu respuesta:</strong> Evento de entidad, botón de acción, evento de widget</p>
+
       </div>
     </div>
   </div>
@@ -656,7 +748,7 @@ Descargaste la última versión del proyecto desde Team Server e hiciste algunos
         <img src="img/7.jpeg" class="card-img-top" alt="ERROR">
         <div class="card-body">
           <h5 class="card-title">Modulo 7</h5>
-          <p class="card-text">Some quick example text to build on the card title.</p>
+          <p class="card-text">Este módulo se enfoca en la lógica de negocio avanzada usando microflows. Aprenderás a crear flujos automatizados para operaciones complejas, implementar reglas de negocio, manejar decisiones con lógica condicional y realizar operaciones de datos eficientes. El objetivo es dominar el uso de microflows para controlar el comportamiento y la lógica central de tu aplicación Mendix.</p>
            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalModulo7">  <!--botton que tiene el enlace del modulo al modal(ventana emerjente)-->
             Ver más
         </div>
@@ -668,17 +760,114 @@ Descargaste la última versión del proyecto desde Team Server e hiciste algunos
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="modalModulo7Label">Detalles del Módulo 3</h5>
+        <h5 class="modal-title" id="modalModulo7Label">Detalles del Módulo 7</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
       </div>
       <div class="modal-body">
-        <p>Aquí puedes poner información más detallada sobre el Módulo 3.</p>
-        <ul>
-          <li>Temario del módulo</li>
-          <li>Ejemplos y ejercicios</li>
-          <li>Material de apoyo</li>
-        </ul>
-      </div>
+        <h3>7.1 - Automating Processes</h3>
+<p>Esta lección introduce el concepto de automatización de procesos usando microflows. Aprendemos que los microflows permiten automatizar tareas y procesos de negocio complejos, ejecutando secuencias lógicas de acciones de manera controlada y eficiente dentro de la aplicación Mendix.</p>
+
+<h3>7.2 - Automatically Fill End Date</h3>
+<p>Aquí se muestra un ejemplo práctico de automatización donde un microflow se configura para calcular y completar automáticamente una fecha de finalización basándose en una fecha de inicio y una duración específica, demostrando cómo simplificar procesos manuales.</p>
+
+<h3>7.3 - Triggering a Microflow from an Input</h3>
+<p>Esta lección enseña cómo activar un microflow a partir de la interacción del usuario con widgets de entrada en una página, conectando la interfaz de usuario con la lógica de negocio automatizada.</p>
+
+<h3>7.3.1 - Set up the Input Widgets</h3>
+<p>Se enfoca en la configuración de los widgets de entrada necesarios en la página para capturar los datos que posteriormente serán procesados por el microflow, estableciendo la base para la automatización.</p>
+
+<h3>7.3.2 - Build the Microflow</h3>
+<p>Guía paso a paso para construir el microflow que procesará los datos ingresados a través de los widgets, implementando la lógica de negocio requerida para la automatización.</p>
+
+<h3>7.4 - Microflow Expressions</h3>
+<p>Introduce el uso de expresiones dentro de los microflows para realizar cálculos, manipular datos y tomar decisiones basadas en condiciones específicas, ampliando las capacidades de automatización.</p>
+
+<h3>7.4.1 - Create an Expression to Calculate</h3>
+<p>Enseña a crear expresiones específicas dentro de un microflow para realizar cálculos automáticos, como determinar precios, duraciones u otros valores derivados de los datos de entrada.</p>
+
+<h3>7.5 - In the Microflow's Scope</h3>
+<p>Explica el concepto de alcance dentro de los microflows, mostrando cómo los objetos y variables están disponibles en diferentes puntos del flujo y cómo gestionar su visibilidad.</p>
+
+<h3>7.6 - Retrieving Data</h3>
+<p>Esta lección cubre las técnicas para recuperar datos de la base de datos dentro de un microflow, utilizando diferentes métodos de consulta y filtrado según las necesidades del proceso.</p>
+
+<h3>7.7 - By Association Retrieve</h3>
+<p>Enseña a recuperar datos a través de asociaciones entre entidades, aprovechando las relaciones definidas en el modelo de dominio para acceder a información relacionada de manera eficiente.</p>
+
+<h3>7.7.1 - Retrieve Your Data</h3>
+<p>Proporciona ejercicios prácticos para implementar la recuperación de datos mediante asociaciones, aplicando los conceptos teóricos en escenarios reales de desarrollo.</p>
+
+<h3>7.7.2 - Run, Test, Crash</h3>
+<p>Muestra el proceso de ejecución y prueba de microflows, incluyendo la identificación y manejo de errores comunes que pueden ocurrir durante el desarrollo y testing.</p>
+
+<h3>7.7.3 - Analyze Errors</h3>
+<p>Enseña técnicas para analizar y diagnosticar errores en microflows, utilizando herramientas de debugging y log para identificar y corregir problemas en la lógica implementada.</p>
+
+<h3>7.7.4 - Use Decisions</h3>
+<p>Introduce el uso de elementos de decisión en microflows para crear lógica condicional, permitiendo que el flujo tome diferentes caminos según condiciones específicas.</p>
+
+<h3>7.7.5 - Finish the Microflow</h3>
+<p>Guía para completar y refinar un microflow, asegurando que todas las posibles rutas del flujo estén correctamente implementadas y probadas.</p>
+
+<h3>7.7.6 - Commit Your Work</h3>
+<p>Enseña el proceso de confirmar y guardar los cambios realizados en los microflows, integrando el trabajo desarrollado en el proyecto general de la aplicación.</p>
+
+<h3>7.8 - Automatically Calculating the Total Number of Registrations</h3>
+<p>Demuestra cómo crear un microflow que calcule automáticamente el número total de registros para un evento, mostrando aplicaciones prácticas de conteo y agregación de datos.</p>
+
+<h3>7.9 - Stored vs Calculated Attributes</h3>
+<p>Explica la diferencia entre atributos almacenados en la base de datos y atributos calculados dinámicamente, ayudando a tomar decisiones sobre cuándo usar cada tipo.</p>
+
+<h3>7.9.1 - Add a New Attribute</h3>
+<p>Guía práctica para añadir nuevos atributos a las entidades, ya sean almacenados o calculados, expandiendo las capacidades del modelo de datos.</p>
+
+<h3>7.10 - Custom Save Button</h3>
+<p>Enseña a reemplazar el comportamiento por defecto de guardado con un botón personalizado que ejecuta un microflow específico, permitiendo mayor control sobre el proceso de persistencia de datos.</p>
+
+<h3>7.10.1 - Add Custom Save Button</h3>
+<p>Instrucciones detalladas para implementar un botón de guardado personalizado en la interfaz de usuario, conectándolo con la lógica de negocio correspondiente.</p>
+
+<h3>7.10.2 - Create a Registration List</h3>
+<p>Muestra cómo crear una lista de registros utilizando microflows, implementando funcionalidades avanzadas de gestión y visualización de datos.</p>
+
+<h3>7.11.1 - Add an Object Event Handler</h3>
+<p>Introduce los manejadores de eventos de objeto, que permiten ejecutar microflows automáticamente cuando ocurren ciertos eventos en los objetos de la aplicación.</p>
+
+<h3>7.11.2 - Experiment with Logic Recommender</h3>
+<p>Enseña a utilizar la herramienta Logic Recommender de Mendix, que sugiere automáticamente lógica de microflows basándose en el contexto y patrones de desarrollo.</p>
+      
+<h3>Evaluación</h3>
+
+<h4>Pregunta 1</h4>
+<p>En la acción de recuperación, ¿cuándo se utiliza la opción “por asociación”?</p>
+<p><strong>Tu respuesta:</strong> Cuando desee recuperar el objeto asociado de la memoria.</p>
+
+<h4>Pregunta 2</h4>
+<p>¿Cuál de las siguientes afirmaciones es verdadera?</p>
+<p><strong>Tu respuesta:</strong> Las expresiones de microflujo se utilizan para cambiar, verificar y extraer datos de los valores disponibles.</p>
+
+<h4>Pregunta 3</h4>
+<p>¿Qué actividad se utiliza para cambiar el valor de un atributo?</p>
+<p><strong>Tu respuesta:</strong> Objeto de cambio</p>
+
+<h4>Pregunta 4</h4>
+<p>Dentro de la expresión addDays(Fecha y hora, Integer/Long), ¿qué representa ‘Fecha y hora’?</p>
+<p><strong>Tu respuesta:</strong> Tipo de datos</p>
+
+<h4>Pregunta 5</h4>
+<p>¿Qué combinación de todas te proporciona un conjunto de variables, funciones y tokens disponibles en el editor de expresiones?</p>
+<p><strong>Tu respuesta:</strong> Ctrl+Espacio</p>
+
+<h4>Pregunta 6</h4>
+<p>¿Qué miembros de un objeto disponibles en un microflujo se consideran dentro del alcance de ese microflujo?</p>
+<p><strong>Tu respuesta:</strong> Atributos y asociaciones de la entidad</p>
+
+<h4>Pregunta 7</h4>
+<p>Desea agregar dos nuevos atributos a una entidad. El atributo A se modificará con mayor frecuencia de la que se consultará, y el atributo B se consultará con mayor frecuencia de la que se modificará. ¿De qué tipo deberían ser?</p>
+<p><strong>Tu respuesta:</strong> A - calculado, B – almacenado</p>
+
+
+</div>
     </div>
   </div>
 </div>
